@@ -223,6 +223,24 @@ fn kitty_anonymous_placements_at_distinct_positions_coexist() {
 /// Taken from the reproduction in <https://github.com/wezterm/wezterm/issues/6344>.
 const TINY_PNG_BASE64: &str = "iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAACXBIWXMAAAGKAAABigEzlzBYAAAAOUlEQVQYlZXOwQ0AMAzCQEdi7yaT0xWAN7JuDCac2PQKYxflycOoICOKtPIuqFCg4/LzKxiz6xjyAYh9DR1sLUN1AAAAAElFTkSuQmCC";
 
+#[test]
+fn kitty_delete_by_number_position_and_id_range() {
+    let mut term = TestTerm::new(6, 10, 0);
+    term.print("\x1b_Ga=t,f=32,s=1,v=1,I=9,q=2;AQID/w==\x1b\\");
+    term.print("\x1b_Ga=p,I=9,p=1,c=1,r=1,C=1,q=2\x1b\\");
+    term.print("\x1b[1;2H\x1b_Ga=p,I=9,p=2,c=1,r=1,C=1,q=2\x1b\\");
+    std::assert_eq!(image_attachment_stats(&mut term).3, 2);
+    term.print("\x1b_Ga=d,d=N,I=9,p=1,q=2\x1b\\");
+    std::assert_eq!(image_attachment_stats(&mut term).3, 1);
+    term.print("\x1b_Ga=d,d=p,x=2,y=1,q=2\x1b\\");
+    std::assert_eq!(image_attachment_stats(&mut term).3, 0);
+    term.print("\x1b_Ga=p,I=9,p=3,c=1,r=1,C=1,q=2\x1b\\");
+    std::assert_eq!(image_attachment_stats(&mut term).3, 1);
+    term.print("\x1b_Ga=d,d=R,x=1,y=4294967295,q=2\x1b\\");
+    term.print("\x1b_Ga=p,I=9,p=3,c=1,r=1,C=1,q=2\x1b\\");
+    std::assert_eq!(image_attachment_stats(&mut term).3, 0);
+}
+
 /// `r` and `h` default to zero, so `r=0,h=0` asks for the whole image over as
 /// many rows as its own height needs, and it is displayed.
 /// Reading those zeros as literal dimensions is what divided by zero in
@@ -390,4 +408,127 @@ fn kitty_raw_image_longer_than_its_dimensions_is_accepted() {
         }
         other => panic!("expected Rgba8, got {:?}", other),
     }
+}
+
+/// A kitty virtual placement (`U=1`) must not display anything at the
+/// cursor position nor move the cursor; the image only shows where the
+/// application prints U+10EEEE placeholder cells.
+/// <https://sw.kovidgoyal.net/kitty/graphics-protocol/#unicode-placeholders>
+#[test]
+fn kitty_virtual_placement_is_not_displayed_at_cursor() {
+    let mut term = TestTerm::new(3, 10, 0);
+
+    let seq = format!(
+        "\x1b_Ga=T,U=1,i=42,c=2,r=2,t=d,f=100;{}\x1b\\",
+        TINY_PNG_BASE64
+    );
+    term.print(seq.as_bytes());
+
+    term.print("ok");
+    assert_visible_contents(&term, file!(), line!(), &["ok", "", ""]);
+
+    let no_images = term.screen().visible_lines()[0]
+        .visible_cells()
+        .all(|c| c.attrs().images().is_none());
+    std::assert_eq!(no_images, true);
+}
+
+/// Placeholder cells reference a tile of a virtual placement through
+/// their diacritics (row, column) and foreground color (image id), and
+/// must resolve to that slice of the image rather than render as text.
+#[test]
+fn kitty_unicode_placeholder_shows_image_tiles() {
+    let mut term = TestTerm::new(3, 10, 0);
+
+    let seq = format!(
+        "\x1b_Ga=T,U=1,i=42,c=2,r=2,t=d,f=100;{}\x1b\\",
+        TINY_PNG_BASE64
+    );
+    term.print(seq.as_bytes());
+
+    // Image id 42 encoded in the foreground color; row 0 in the first
+    // diacritic; columns 0 and 1 in the second.
+    term.print("\x1b[38;2;0;0;42m");
+    term.print("\u{10eeee}\u{305}\u{305}\u{10eeee}\u{305}\u{30d}");
+
+    let lines = term.screen().visible_lines();
+    let cells: Vec<_> = lines[0].visible_cells().collect();
+
+    for (x, expected_left) in [(0usize, 0.0f32), (1usize, 0.5f32)] {
+        // The placeholder text must not remain in the cell; it would
+        // otherwise be subjected to font rendering
+        std::assert_eq!(cells[x].str(), " ");
+        let images = cells[x].attrs().images().expect("image tile attached");
+        std::assert_eq!(images.len(), 1);
+        std::assert_eq!(images[0].image_id(), Some(42));
+        std::assert_eq!(images[0].top_left().x.into_inner(), expected_left);
+        std::assert_eq!(images[0].top_left().y.into_inner(), 0.0);
+        std::assert_eq!(images[0].bottom_right().x.into_inner(), expected_left + 0.5);
+        std::assert_eq!(images[0].bottom_right().y.into_inner(), 0.5);
+    }
+}
+
+/// Placeholders that omit the diacritics continue from the placeholder
+/// cell to their left.
+#[test]
+fn kitty_unicode_placeholder_infers_omitted_diacritics() {
+    let mut term = TestTerm::new(3, 10, 0);
+
+    let seq = format!(
+        "\x1b_Ga=T,U=1,i=42,c=2,r=2,t=d,f=100;{}\x1b\\",
+        TINY_PNG_BASE64
+    );
+    term.print(seq.as_bytes());
+
+    // Second cell has no diacritics at all: row continues, column advances
+    term.print("\x1b[38;2;0;0;42m");
+    term.print("\u{10eeee}\u{30d}\u{305}\u{10eeee}");
+
+    let lines = term.screen().visible_lines();
+    let cells: Vec<_> = lines[0].visible_cells().collect();
+
+    let first = &cells[0].attrs().images().expect("image tile attached")[0];
+    std::assert_eq!(first.top_left().x.into_inner(), 0.0);
+    std::assert_eq!(first.top_left().y.into_inner(), 0.5);
+
+    let second = &cells[1].attrs().images().expect("image tile attached")[0];
+    std::assert_eq!(second.top_left().x.into_inner(), 0.5);
+    std::assert_eq!(second.top_left().y.into_inner(), 0.5);
+}
+
+/// A placeholder that doesn't reference any known virtual placement is
+/// not ours to interpret; it must pass through as regular text.
+#[test]
+fn kitty_unicode_placeholder_without_placement_is_text() {
+    let mut term = TestTerm::new(3, 10, 0);
+
+    term.print("\x1b[38;2;0;0;42m");
+    term.print("\u{10eeee}\u{305}\u{305}");
+
+    let lines = term.screen().visible_lines();
+    let cell = lines[0].visible_cells().next().unwrap();
+    std::assert_eq!(cell.str(), "\u{10eeee}\u{305}\u{305}");
+    std::assert_eq!(cell.attrs().images().is_none(), true);
+}
+
+/// Clients like nvim's snacks.image create the virtual placement with an
+/// explicit placement id (a=p,p=NN,U=1), but never emit the underline
+/// color, so their placeholder cells don't encode a placement id. As in
+/// kitty, such placeholders resolve to any virtual placement of the image.
+#[test]
+fn kitty_unicode_placeholder_without_placement_id_matches_any_placement() {
+    let mut term = TestTerm::new(3, 10, 0);
+
+    let seq = format!("\x1b_Ga=t,i=42,t=d,f=100;{}\x1b\\", TINY_PNG_BASE64);
+    term.print(seq.as_bytes());
+    term.print("\x1b_Ga=p,U=1,i=42,p=7,C=1,c=2,r=2\x1b\\");
+
+    term.print("\x1b[38;2;0;0;42m");
+    term.print("\u{10eeee}\u{305}\u{305}");
+
+    let lines = term.screen().visible_lines();
+    let cells: Vec<_> = lines[0].visible_cells().collect();
+    std::assert_eq!(cells[0].str(), " ");
+    let images = cells[0].attrs().images().expect("image tile attached");
+    std::assert_eq!(images[0].image_id(), Some(42));
 }

@@ -444,6 +444,7 @@ pub struct TermWindow {
     current_modifier_and_leds: (Modifiers, KeyboardLedStatus),
     current_mouse_buttons: Vec<MousePress>,
     current_mouse_capture: Option<MouseCapture>,
+    bypass_mouse_reporting_for_drag: bool,
 
     opengl_info: Option<String>,
 
@@ -568,6 +569,7 @@ impl TermWindow {
             self.last_mouse_click = None;
             self.current_mouse_buttons.clear();
             self.current_mouse_capture = None;
+            self.bypass_mouse_reporting_for_drag = false;
             self.is_click_to_focus_window = false;
 
             for state in self.pane_state.borrow_mut().values_mut() {
@@ -765,6 +767,7 @@ impl TermWindow {
             pane_state: RefCell::new(HashMap::new()),
             current_mouse_buttons: vec![],
             current_mouse_capture: None,
+            bypass_mouse_reporting_for_drag: false,
             last_mouse_click: None,
             current_highlight: None,
             quad_generation: 0,
@@ -2919,10 +2922,10 @@ impl TermWindow {
             }
             CopyTo(dest) => {
                 let text = self.selection_text(pane);
-                self.copy_to_clipboard(*dest, text);
+                self.copy_to_clipboard(Some(pane.pane_id()), *dest, text);
             }
             CopyTextTo { text, destination } => {
-                self.copy_to_clipboard(*destination, text.clone());
+                self.copy_to_clipboard(Some(pane.pane_id()), *destination, text.clone());
             }
             PasteFrom(source) => {
                 self.paste_from_clipboard(pane, *source);
@@ -3048,7 +3051,7 @@ impl TermWindow {
             CompleteSelectionOrOpenLinkAtMouseCursor(dest) => {
                 let text = self.selection_text(pane);
                 if !text.is_empty() {
-                    self.copy_to_clipboard(*dest, text);
+                    self.copy_to_clipboard(Some(pane.pane_id()), *dest, text);
                     let window = self.window.as_ref().unwrap();
                     window.invalidate();
                 } else {
@@ -3058,7 +3061,7 @@ impl TermWindow {
             CompleteSelection(dest) => {
                 let text = self.selection_text(pane);
                 if !text.is_empty() {
-                    self.copy_to_clipboard(*dest, text);
+                    self.copy_to_clipboard(Some(pane.pane_id()), *dest, text);
                     let window = self.window.as_ref().unwrap();
                     window.invalidate();
                 }
