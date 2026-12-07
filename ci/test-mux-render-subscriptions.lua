@@ -48,11 +48,18 @@ local function exercise_float_focus(window, origin, finished)
           w.action.AdjustPaneSize { 'Up', height - 5 },
           floating
         )
-        after(0.1, function()
+        local resize_attempts = 0
+        local function check_shrink()
           local displayed = window:active_pane()
+          local rows = displayed:get_dimensions().viewport_rows
+          if rows ~= 5 and resize_attempts < 20 then
+            resize_attempts = resize_attempts + 1
+            after(0.05, check_shrink)
+            return
+          end
           assert(
-            displayed:get_dimensions().viewport_rows == 5,
-            'picker did not follow float shrink'
+            rows == 5,
+            string.format('picker did not follow float shrink: %d rows', rows)
           )
           assert(
             displayed:get_lines_as_text():find('Last fixture row', 1, true),
@@ -68,7 +75,8 @@ local function exercise_float_focus(window, origin, finished)
             )
             finished()
           end)
-        end)
+        end
+        after(0.05, check_shrink)
       end)
     end)
   end
