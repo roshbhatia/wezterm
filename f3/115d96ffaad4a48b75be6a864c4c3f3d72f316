@@ -1,0 +1,27 @@
+codec/src/connection.rs
+  s_6228520ec92b19::t_2065dc5f5901a5 1-378
+wezterm-client/src/client.rs
+  s_6228520ec92b19::t_2065dc5f5901a5 32,429-436,439-477,481-482,484,486-519,521-523,525-529,531-536,542-546,629,1185-1196
+wezterm-mux-server-impl/src/dispatch.rs
+  s_6228520ec92b19::t_2065dc5f5901a5 4-5,8-9,20-81,97-100,110,112-113,116-117,119-123,125,128-129,131-138,142-167,169-181,183-189,191-196,198-214,216,218-386
+codec/src/lib.rs
+  s_6228520ec92b19::t_2065dc5f5901a5 26,37-39,42,111-130,132-135,172-174,177-178,1080,1083-1096
+wezterm-mux-server-impl/src/sessionhandler.rs
+  s_6228520ec92b19::t_2065dc5f5901a5 267-268,274-276,279-287
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f3115d96ffaad4a48b75be6a864c4c3f3d72f316",
+  "prompts": {},
+  "sessions": {
+    "s_6228520ec92b19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2486d-4e05-7740-aecb-057853caeaed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
