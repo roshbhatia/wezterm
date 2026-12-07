@@ -2661,6 +2661,7 @@ impl TabInner {
             };
 
             if needs_resize {
+                let tab_size = self.size;
                 // Pre-emptively resize the tab contents down to
                 // match the target size; it's easier to reuse
                 // existing resize logic that way
