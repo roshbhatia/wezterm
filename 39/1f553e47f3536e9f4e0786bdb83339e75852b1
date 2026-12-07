@@ -1,0 +1,31 @@
+wezterm-gui/src/termwindow/resize.rs
+  s_6228520ec92b19::t_915344c2ee0f0d 62-63
+wezterm-gui/src/termwindow/webgpu.rs
+  s_6228520ec92b19::t_915344c2ee0f0d 2270
+assets/flatpak/org.wezfurlong.wezterm.LOCAL-TESTING.json
+  s_6228520ec92b19::t_1b201ccef0982e 4
+assets/flatpak/org.wezfurlong.wezterm.RELEASE-TEMPLATE.json
+  s_6228520ec92b19::t_74d6e901517076 4
+ci/flatpak-build.sh
+  s_6228520ec92b19::t_6a0ff6e3a8e838 16-18
+term/src/screen.rs
+  s_6228520ec92b19::t_e3981d59009482 153
+term/src/test/mod.rs
+  s_6228520ec92b19::t_98db6b67d0e072 920-935
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "391f553e47f3536e9f4e0786bdb83339e75852b1",
+  "prompts": {},
+  "sessions": {
+    "s_6228520ec92b19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2486d-4e05-7740-aecb-057853caeaed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
