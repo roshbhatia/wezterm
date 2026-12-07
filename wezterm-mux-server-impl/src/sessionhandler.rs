@@ -252,32 +252,39 @@ impl SessionHandler {
         )
     }
 
-    pub fn schedule_pane_push(&mut self, pane_id: PaneId) {
-        if self.render_subscribed {
-            let per_pane = self.per_pane(pane_id);
-            self.schedule_render_push(pane_id, per_pane);
+    pub(crate) fn queue_alert(&mut self, pane_id: PaneId, alert: Alert) -> bool {
+        if !self.render_subscribed {
+            return false;
         }
+        self.per_pane(pane_id)
+            .lock()
+            .unwrap()
+            .notifications
+            .push(alert);
+        true
     }
 
-    pub fn push_alert(&mut self, pane_id: PaneId, alert: Alert) {
-        if self.render_subscribed {
-            let per_pane = self.per_pane(pane_id);
-            per_pane.lock().unwrap().notifications.push(alert);
-            self.schedule_render_push(pane_id, per_pane);
+    /// Sends the client what changed in pane `pane_id` since the last send.
+    pub(crate) fn push_pane_changes(&mut self, pane_id: PaneId) -> anyhow::Result<()> {
+        if !self.render_subscribed {
+            return Ok(());
         }
+        let Some(pane) = Mux::get().get_pane(pane_id) else {
+            return Ok(());
+        };
+        let per_pane = self.per_pane(pane_id);
+        maybe_push_pane_changes(&pane, self.to_write_tx.clone(), per_pane)
     }
 
-    fn schedule_render_push(&self, pane_id: PaneId, per_pane: Arc<Mutex<PerPane>>) {
-        let sender = self.to_write_tx.clone();
-        spawn_into_main_thread(async move {
-            let mux = Mux::get();
-            let pane = mux
-                .get_pane(pane_id)
-                .ok_or_else(|| anyhow!("no such pane {}", pane_id))?;
-            maybe_push_pane_changes(&pane, sender, per_pane)?;
-            Ok::<(), anyhow::Error>(())
-        })
-        .detach();
+    /// The client's name, as used in the log.
+    pub(crate) fn client_name(&self) -> String {
+        match &self.client_id {
+            Some(id) => format!(
+                "the client {}@{} (process {})",
+                id.username, id.hostname, id.pid
+            ),
+            None => "a client that never said who it is".to_string(),
+        }
     }
 
     pub fn process_one(&mut self, decoded: DecodedPdu) {
@@ -1363,8 +1370,8 @@ mod tests {
         let mut handler = SessionHandler::new(PduSender::new(|_| {
             panic!("command-only connection received a render push")
         }));
-        handler.schedule_pane_push(1);
-        handler.push_alert(1, Alert::WindowTitleChanged("test".to_string()));
+        handler.push_pane_changes(1).unwrap();
+        assert!(!handler.queue_alert(1, Alert::WindowTitleChanged("test".to_string())));
         assert!(handler.per_pane.is_empty());
     }
 }

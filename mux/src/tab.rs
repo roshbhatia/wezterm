@@ -2005,8 +2005,6 @@ impl TabInner {
             .saturating_sub(removed_before_active)
             .min(self.floating_panes.len().saturating_sub(1));
 
-
-
         // Apply the revised sizes to the ttys
         for (pane, size) in resizes {
             pane.resize(size).ok();
