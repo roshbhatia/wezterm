@@ -1,0 +1,26 @@
+ci/test-mux-render-subscriptions.lua
+  s_6228520ec92b19::t_c1c23ac2460db8 186-187
+wezterm-gui/src/termwindow/mod.rs
+  s_6228520ec92b19::t_662427368a061a 1555-1564,1567-1569,3628-3637
+  s_6228520ec92b19::t_74e0325f14c8b2 1565-1566,3621,3627
+  s_6228520ec92b19::t_124a7a7e29607e 3638-3639
+ci/test-mux-render-subscriptions.py
+  s_6228520ec92b19::t_c1c23ac2460db8 21-27,29-33
+  s_6228520ec92b19::t_3f82539f987c0e 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fb7ca3fff7bc8938b7ef6ab56aeb55c39b1c624f",
+  "prompts": {},
+  "sessions": {
+    "s_6228520ec92b19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2486d-4e05-7740-aecb-057853caeaed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
