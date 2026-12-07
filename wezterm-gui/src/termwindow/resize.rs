@@ -59,8 +59,8 @@ impl super::TermWindow {
             // Recreate post-process textures at the new dimensions
             let mut drop_post_process = false;
             if let Some(pp) = self.post_process.as_mut() {
-                let width = dimensions.pixel_width as u32;
-                let height = dimensions.pixel_height as u32;
+                let config = webgpu.config.borrow();
+                let (width, height) = (config.width, config.height);
                 if width > 0 && height > 0 {
                     if !pp.resize(&webgpu.device, width, height) {
                         log::warn!("postprocess: dropping state due to failed resize");
