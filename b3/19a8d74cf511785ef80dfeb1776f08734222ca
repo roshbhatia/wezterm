@@ -1,0 +1,19 @@
+ci/test-mux-render-subscriptions.lua
+  s_6228520ec92b19::t_37caa6a578c265 51-52,54-59,61-62,78-79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b319a8d74cf511785ef80dfeb1776f08734222ca",
+  "prompts": {},
+  "sessions": {
+    "s_6228520ec92b19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2486d-4e05-7740-aecb-057853caeaed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
