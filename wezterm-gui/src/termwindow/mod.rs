@@ -1552,6 +1552,21 @@ impl TermWindow {
     fn mux_pane_output_event(&mut self, pane_id: PaneId) {
         metrics::histogram!("mux.pane_output_event.rate").record(1.);
         if self.is_pane_visible(pane_id) {
+            if let Some(overlay) = self
+                .pane_state
+                .borrow()
+                .get(&pane_id)
+                .and_then(|state| state.overlay.as_ref())
+            {
+                if let Some(pane) = Mux::get().get_pane(pane_id) {
+                    let actual = overlay.pane.get_dimensions();
+                    let host = pane.get_dimensions();
+                    if (actual.cols, actual.viewport_rows) != (host.cols, host.viewport_rows) {
+                        // A remote render update can deliver the dimensions after TabResized.
+                        self.resize_pane_overlay(host, overlay.pane.as_ref());
+                    }
+                }
+            }
             if let Some(ref win) = self.window {
                 win.invalidate();
             }
@@ -3603,22 +3618,23 @@ impl TermWindow {
         for (pane_id, state) in self.pane_state.borrow().iter() {
             if let Some(overlay) = state.overlay.as_ref().map(|o| &o.pane) {
                 if let Some(pane) = mux.get_pane(*pane_id) {
-                    let dims = pane.get_dimensions();
-                    overlay
-                        .resize(TerminalSize {
-                            cols: dims.cols,
-                            rows: dims.viewport_rows,
-                            dpi: self.terminal_size.dpi,
-                            pixel_height: (self.terminal_size.pixel_height
-                                / self.terminal_size.rows)
-                                * dims.viewport_rows,
-                            pixel_width: (self.terminal_size.pixel_width / self.terminal_size.cols)
-                                * dims.cols,
-                        })
-                        .ok();
+                    self.resize_pane_overlay(pane.get_dimensions(), overlay.as_ref());
                 }
             }
         }
+    }
+
+    fn resize_pane_overlay(&self, dims: RenderableDimensions, overlay: &dyn Pane) {
+        overlay
+            .resize(TerminalSize {
+                cols: dims.cols,
+                rows: dims.viewport_rows,
+                dpi: self.terminal_size.dpi,
+                pixel_height: (self.terminal_size.pixel_height / self.terminal_size.rows)
+                    * dims.viewport_rows,
+                pixel_width: (self.terminal_size.pixel_width / self.terminal_size.cols) * dims.cols,
+            })
+            .ok();
     }
 
     pub fn get_viewport(&self, pane_id: PaneId) -> Option<StableRowIndex> {

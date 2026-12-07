@@ -18,7 +18,19 @@ with tempfile.TemporaryDirectory(prefix="wezterm-render-", dir="/tmp") as state:
         sys.executable,
         "-u",
         "-c",
-        "import time; print(chr(27)+']1337;SetUserVar=SUBSCRIPTION_STARTUP=Ym9vdA=='+chr(7),flush=True); [(print(((chr(27)+']2;render-'+str(i)+chr(7)) if i>40 else '')+'render-subscription-test '+str(i),flush=True),time.sleep(.05)) for i in range(200)]",
+        """\
+from pathlib import Path
+import sys
+import time
+
+ready = Path(sys.argv[1])
+print("\\x1b]1337;SetUserVar=SUBSCRIPTION_STARTUP=Ym9vdA==\\a", flush=True)
+for i in range(200):
+    title = f"\\x1b]2;render-{i}\\a" if ready.exists() else ""
+    print(f"{title}render-subscription-test {i}", flush=True)
+    time.sleep(0.05)
+""",
+        str(root / "gui-ready"),
     ]
     config.write_text(
         'local w=require("wezterm"); return {unix_domains={{name="unix",socket_path='

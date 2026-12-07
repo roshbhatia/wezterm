@@ -183,6 +183,8 @@ w.on('gui-attached', function()
       pane:get_user_vars().SUBSCRIPTION_STARTUP == 'boot',
       'initial OSC state was lost'
     )
+    local ready = assert(io.open(state .. '/gui-ready', 'w'))
+    ready:close()
     local samples = 0
     local check_title
     check_title = function()
