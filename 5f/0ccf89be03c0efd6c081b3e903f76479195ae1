@@ -1,0 +1,25 @@
+bintree/src/lib.rs
+  s_6228520ec92b19::t_c9d22a26a4eb4a 16
+docs/cli/cli/split-pane.md
+  s_6228520ec92b19::t_8918f97c38f177 51-64
+mux/src/domain.rs
+  s_6228520ec92b19::t_7c9bbcd51bc30b 123-124,130,135-137,146-159
+mux/src/tab.rs
+  s_6228520ec92b19::t_4e88121dadefd2 905-930,2063-2121,2126,2187,2192,2216,2628-2733,2745,3047,4006-4123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f0ccf89be03c0efd6c081b3e903f76479195ae1",
+  "prompts": {},
+  "sessions": {
+    "s_6228520ec92b19": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2486d-4e05-7740-aecb-057853caeaed",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
