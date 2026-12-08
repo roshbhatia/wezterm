@@ -1,0 +1,19 @@
+term/src/test/mod.rs
+  s_6fa783500a0f11::t_61e08deccdbd7c 1172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "75ab3a452987fc5639accbc935211e3a641bbdc4",
+  "prompts": {},
+  "sessions": {
+    "s_6fa783500a0f11": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a257b8-1a3b-7423-b036-497e2c9691e6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
