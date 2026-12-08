@@ -2103,7 +2103,7 @@ impl<'a> CSIParser<'a> {
                 top: OneBased::new(1),
                 bottom: OneBased::new(u32::MAX),
             })),
-            [p] => Ok(self.advance_by(
+            [p @ CsiParam::Integer(_)] => Ok(self.advance_by(
                 1,
                 params,
                 CSI::Cursor(Cursor::SetTopAndBottomMargins {
@@ -2199,7 +2199,7 @@ impl<'a> CSIParser<'a> {
                 // with default parameters!
                 Ok(CSI::Cursor(Cursor::SaveCursor))
             }
-            [p] => Ok(self.advance_by(
+            [p @ CsiParam::Integer(_)] => Ok(self.advance_by(
                 1,
                 params,
                 CSI::Cursor(Cursor::SetLeftAndRightMargins {
@@ -3035,6 +3035,25 @@ mod test {
             write!(res, "{}", s).unwrap();
         }
         String::from_utf8(res).unwrap()
+    }
+
+    #[test]
+    fn margin_pairs_with_both_parameters_omitted() {
+        let params = [CsiParam::P(b';')];
+        assert_eq!(
+            CSI::parse(&params, false, 'r').collect::<Vec<_>>(),
+            vec![CSI::Cursor(Cursor::SetTopAndBottomMargins {
+                top: OneBased::new(1),
+                bottom: OneBased::new(u32::MAX),
+            })]
+        );
+        assert_eq!(
+            CSI::parse(&params, false, 's').collect::<Vec<_>>(),
+            vec![CSI::Cursor(Cursor::SetLeftAndRightMargins {
+                left: OneBased::new(1),
+                right: OneBased::new(u32::MAX),
+            })]
+        );
     }
 
     #[test]
