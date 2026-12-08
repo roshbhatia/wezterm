@@ -1,0 +1,20 @@
+wezterm-escape-parser/src/csi.rs
+  s_6fa783500a0f11::t_1153ee71596e0c 2106,2202,3040-3056
+  s_6fa783500a0f11::t_a10067d6b4842b 3057-3058
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "892c40398c4926442482c057a9bfb50fc9a921a4",
+  "prompts": {},
+  "sessions": {
+    "s_6fa783500a0f11": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a257b8-1a3b-7423-b036-497e2c9691e6",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
