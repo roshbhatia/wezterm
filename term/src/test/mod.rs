@@ -1169,7 +1169,7 @@ fn test_scroll_margins() {
 #[test]
 fn test_scroll_margins_reset_with_empty_params() {
     let mut term = TestTerm::new(10, 10, 0);
-    term.print("1\n2\n3\n4\n5\n6\n7\n8\n9\n10");
+    term.print("1\r\n2\r\n3\r\n4\r\n5\r\n6\r\n7\r\n8\r\n9\r\n10");
     term.print("\x1b[1;5r\x1b[;r\x1b[5;1H\n\nX");
     assert_all_contents(
         &term,
