@@ -1,0 +1,157 @@
+.github/workflows/gen_centos9.yml
+  s_7ae5fca2c993c2::t_3783550ddf6fd1 39,43,47,51,55,59,63,68,71,74,83,88,92,96,100,104,108,114,118,122,126,130
+.github/workflows/gen_centos9_continuous.yml
+  s_7ae5fca2c993c2::t_f831adc394c1f8 42,46,50,54,58,62,66,71,74,77,86,91,95,99,103,107,111,117,121,125,129,137,158,161,166,170
+.github/workflows/gen_centos9_tag.yml
+  s_7ae5fca2c993c2::t_2adff4825bc5c5 21,25,29,33,37,41,45,50,53,56,65,70,74,78,82,86,90,96,100,104,108,112,132,135,140,144,150
+.github/workflows/gen_debian12.yml
+  s_7ae5fca2c993c2::t_788e70cd6010e9 39,43,47,51,55,59,63,67,72,75,78,87,92,96,100,104,108,112,118,122,126,130
+.github/workflows/gen_debian12_continuous.yml
+  s_7ae5fca2c993c2::t_a84783d9ebc728 42,46,50,54,58,62,66,70,75,78,81,90,95,99,103,107,111,115,121,125,129,133,156,159,164,168
+.github/workflows/gen_debian12_tag.yml
+  s_7ae5fca2c993c2::t_3905ada869dd08 21,25,29,33,37,41,45,49,54,57,60,69,74,78,82,86,90,94,100,104,108,112,134,137,142,146,152
+.github/workflows/gen_fedora41.yml
+  s_7ae5fca2c993c2::t_8676b1c2119e97 39,43,47,51,55,59,64,67,70,79,84,88,92,96,100,104,110,114,118,122,126
+.github/workflows/gen_fedora41_continuous.yml
+  s_7ae5fca2c993c2::t_c2ce5c86e503d0 42,46,50,54,58,62,67,70,73,82,87,91,95,99,103,107,113,117,121,125,133,154,157,162,166
+.github/workflows/gen_fedora41_tag.yml
+  s_7ae5fca2c993c2::t_b842ba95aaaf15 21,25,29,33,37,41,46,49,52,61,66,70,74,78,82,86,92,96,100,104,108,128,131,136,140,146
+.github/workflows/gen_macos.yml
+  s_7ae5fca2c993c2::t_65b0240daf3d1f 36,40,44,47,56,61,65,69,73,77,81,85,89,93,97,103,107,111,115
+.github/workflows/gen_macos_continuous.yml
+  s_7ae5fca2c993c2::t_e89a6aaa50a91b 39,43,47,50,59,64,68,72,76,80,84,88,92,96,100,106,110,114,124,144,149,153
+.github/workflows/gen_macos_tag.yml
+  s_7ae5fca2c993c2::t_b1e9ed3227c586 23,27,31,34,43,48,52,56,60,64,68,72,76,80,84,90,94,98,108,127,134,138,144,149,153,159
+.github/workflows/gen_ubuntu22.04.yml
+  s_7ae5fca2c993c2::t_c23a9bf20bb85f 39,43,47,51,55,59,63,67,72,75,78,87,92,96,100,104,108,112,118,122,126,130
+.github/workflows/gen_ubuntu22.04_continuous.yml
+  s_7ae5fca2c993c2::t_c45812296cbd67 42,46,50,54,58,62,66,70,75,78,81,90,95,99,103,107,111,115,121,125,129,133,156,159,164,168,174
+.github/workflows/gen_ubuntu22.04_tag.yml
+  s_7ae5fca2c993c2::t_a6e5bce37fb9c2 21,25,29,33,37,41,45,49,54,57,60,69,74,78,82,86,90,94,100,104,108,112,134,137,143,148,152,158
+.github/workflows/gen_ubuntu24.04.yml
+  s_7ae5fca2c993c2::t_e65dfed60dd9dc 39,43,47,51,55,59,63,67,72,75,78,87,92,96,100,104,108,112,118,122,126,130
+.github/workflows/gen_ubuntu24.04_continuous.yml
+  s_7ae5fca2c993c2::t_4b5d8119b3c1e3 42,46,50,54,58,62,66,70,75,78,81,90,95,99,103,107,111,115,121,125,129,133,156,159,164,168
+.github/workflows/gen_ubuntu24.04_tag.yml
+  s_7ae5fca2c993c2::t_228163ca2a547b 21,25,29,33,37,41,45,49,54,57,60,69,74,78,82,86,90,94,100,104,108,112,134,137,142,146,152
+.github/workflows/gen_ubuntu26.04.yml
+  s_7ae5fca2c993c2::t_a4a6142fa8f734 44,48,52,56,60,64,68,72,77,80,83,92,97,101,105,109,113,117,123,127,131,135,139,143,147,151
+.github/workflows/gen_ubuntu26.04_continuous.yml
+  s_7ae5fca2c993c2::t_d5cdc0bba141a0 47,51,55,59,63,67,71,75,80,83,86,95,100,104,108,112,116,120,126,130,134,138,142,146,150,154,179,182,187,191
+.github/workflows/gen_ubuntu26.04_tag.yml
+  s_7ae5fca2c993c2::t_bf557587142fb7 23,27,31,35,39,43,47,51,56,59,62,71,76,80,84,88,92,96,102,106,110,114,118,122,126,130,154,157,164,168,174,179,183,189,195,202,206
+.github/workflows/gen_windows.yml
+  s_7ae5fca2c993c2::t_8a321f31329f51 34,39,50,59,64,70,76,82,88,94,100,104
+.github/workflows/gen_windows_continuous.yml
+  s_7ae5fca2c993c2::t_af48d21106495b 37,42,53,62,67,73,79,85,91,97,103,107,129,134,138
+.github/workflows/gen_windows_tag.yml
+  s_7ae5fca2c993c2::t_fa4c8816d4f3d1 23,28,39,48,53,59,65,71,77,83,89,93,114,119,123,129,135,142,146,150,154
+.github/workflows/lint-ci-python-scripts.yml
+  s_7ae5fca2c993c2::t_5905aa89223c64 1-39
+.github/workflows/pages.yml
+  s_7ae5fca2c993c2::t_a4c9cb74a33fe4 9,54
+.github/workflows/verify-pages.yml
+  s_7ae5fca2c993c2::t_654352bebe4ea2 12,41
+.gitignore
+  s_7ae5fca2c993c2::t_abe3f2a4a3a02a 2-4,10-48,50-53
+CONTRIBUTING.md
+  s_7ae5fca2c993c2::t_a68d175f5e2735 24-26,30-36
+Makefile
+  s_7ae5fca2c993c2::t_c9dc80d234e502 1,26,29-33
+ci/build-docs.sh
+  s_7ae5fca2c993c2::t_2e2ed986b139fc 1
+ci/generate-docs.py
+  s_7ae5fca2c993c2::t_b2b6432e2b5079 2-8,13-36,38-39,41-42,46-58,62-63,65,68-72,77,80-91,93-136,139-143,149,209-239,242-243,270,273,279-284,287-288,290,292,294-301,308-309,313-315,318-319,321,323-324,328,331-332,336,338-340,342,345,355,360,368,371,374,378-383,393,403-405,407-408,411,457,459-460,467,471,475,479,483,487,491,495,499,503,507,511,515,518-520,525,528,532,537,541,545,555,590-599,601-604,607-608
+ci/generate-workflows.py
+  s_7ae5fca2c993c2::t_5ebb3916a8a895 2-7,9-12,14,63-64,76-77,84-114,116-117,119-123,127-139,146,148,163,167-173,175-183,192,197,206,210,214-216,229-232,242-248,251,255-256,266-280,283,286,288-306,310-317,333,339,341,348,355,360,365,370,389,396,402-403,410-412,417-418,434-435,483-484,487,556,567,572,579,613,622,636-637,656-657,663,676,688,695-696,704-705,725-726,757-758,766-767,782,799-800,802-803,818,823-824,847,873-874,909-910,962,973-974,988-998,1054-1057,1062,1066,1083-1084,1095,1119,1146,1161-1173,1177-1178,1196,1198,1214,1223,1253,1265-1266,1282-1283,1301-1302,1317-1318,1323-1327
+ci/lint-ci-scripts.sh
+  s_7ae5fca2c993c2::t_e68bba365440ad 1-45
+ci/make-docs.sh
+  s_7ae5fca2c993c2::t_648a4642ce010f 1-162
+ci/pyproject.toml
+  s_7ae5fca2c993c2::t_9ff3678a64f9f3 1-42
+ci/subst-release-info.py
+  s_7ae5fca2c993c2::t_e05d5d38bc2708 2-6,9,33-53,55-64,69-70,72-73,78-79,83-93,96-97,99,102,104,106-110,117-118,120-122,124,128
+ci/tag.sh
+  s_7ae5fca2c993c2::t_c1036165675d7c 3
+ci/update-doc-versions.py
+  s_7ae5fca2c993c2::t_7367495d0e7a1e 2-7,11-18,20-30,33-44,48-83
+color-types/src/lib.rs
+  s_7ae5fca2c993c2::t_03bb4fbd8b45ee 167-169,1185-1199
+config/src/config.rs
+  s_7ae5fca2c993c2::t_0c68a5b0a724c7 50,848-861,1017-1024,1831-1840,2117,2125-2133,2249-2250,2261-2265
+config/src/terminal.rs
+  s_7ae5fca2c993c2::t_904fa775002096 7,69-78
+docs/changelog.md
+  s_7ae5fca2c993c2::t_ccf1ace051623a 25-35,94-96
+docs/config/lua/config/alternate_buffer_wheel_scroll_speed.md
+  s_7ae5fca2c993c2::t_d8d3f6f8053220 7-12,31
+docs/config/lua/config/mouse_scroll_alternate_buffer_emulation.md
+  s_7ae5fca2c993c2::t_26c7a189fa565a 1-63
+docs/config/lua/config/mouse_scroll_factor.md
+  s_7ae5fca2c993c2::t_717f4f11e761b5 1-20
+docs/config/lua/config/window_background_opacity.md
+  s_7ae5fca2c993c2::t_40b0c519dd5b1f 86
+docs/config/lua/wezterm.color/save_scheme.md
+  s_7ae5fca2c993c2::t_a00276d19217a8 45,47
+docs/config/mouse.md
+  s_7ae5fca2c993c2::t_af57f84eecc688 25-26
+docs/config/mouse_scrolling.md
+  s_7ae5fca2c993c2::t_b90cb5ca989ceb 1-45
+nix/docs.nix
+  s_7ae5fca2c993c2::t_d535254a6d4490 1-84
+nix/flake.lock
+  s_7ae5fca2c993c2::t_c4b9bbcc6fa52d 56-57,60,87-88,91
+nix/flake.nix
+  s_7ae5fca2c993c2::t_4b2fe563685711 64,85-94,117-120
+term/src/config.rs
+  s_7ae5fca2c993c2::t_10a1c08f737a1c 5,131-192,230-233,309-387
+term/src/terminalstate/mouse.rs
+  s_7ae5fca2c993c2::t_1832b55c8f1747 1,124-142
+wezterm-dynamic/README.md
+  s_7ae5fca2c993c2::t_6bbf0c4edd3169 91
+wezterm-dynamic/derive/src/attr.rs
+  s_7ae5fca2c993c2::t_af6dc1556644e2 8,15,49-54,62-68,72
+wezterm-dynamic/derive/src/fromdynamic.rs
+  s_7ae5fca2c993c2::t_504e57d23b0422 93,117-137,178,333-353
+wezterm-dynamic/src/error.rs
+  s_7ae5fca2c993c2::t_ee1735309596b8 13,82-86
+wezterm-dynamic/tests/fromdynamic.rs
+  s_7ae5fca2c993c2::t_72efde64405cb0 3,291-434
+wezterm-gui/src/termwindow/mod.rs
+  s_7ae5fca2c993c2::t_9fa6146d9e8ebc 2751-2753,2756
+wezterm-gui/src/termwindow/mouseevent.rs
+  s_7ae5fca2c993c2::t_0c0a3c459bdb7b 579,760-761,820-823,965,969,971,974,977,981,983,986,1071,1087,1089,1091,1094,1096,1098
+wezterm-input-types/src/lib.rs
+  s_7ae5fca2c993c2::t_8aa44b826e828a 1268-1273,1276-1280
+window/src/lib.rs
+  s_7ae5fca2c993c2::t_592a0ba3dca7fb 17
+window/src/os/macos/window.rs
+  s_7ae5fca2c993c2::t_f293f8cfc34ad6 10,54-56,497,1603,2432-2435,2438-2469,2471-2475,2477-2478,2482-2483,2485
+window/src/os/wayland/pointer.rs
+  s_7ae5fca2c993c2::t_79f17bee8f244d 5,15,17,100-103,108,112,114,134,165-177,179-181,184-194,212-214
+window/src/os/wayland/window.rs
+  s_7ae5fca2c993c2::t_a01fe7f0afc95f 295,772,774-799,1266
+window/src/os/windows/window.rs
+  s_7ae5fca2c993c2::t_c7f966a08c40e5 4,35,113-114,537,1919-1922,1941-1944,1946-1950,1952-1953,1957-1959,1961,1963-1965,1970,1973-1975,1977,1979-1981,1986
+window/src/os/x11/window.rs
+  s_7ae5fca2c993c2::t_fb14cfe13e5df8 5,29-31,116,458-474,1519
+window/src/scroll.rs
+  s_7ae5fca2c993c2::t_6783bbdfa0609b 1-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "556acb0e14baad638227c9b355886a65f6d48de8",
+  "prompts": {},
+  "sessions": {
+    "s_7ae5fca2c993c2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25b9f-330b-7f30-ba29-50a5cf6b36fe",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
