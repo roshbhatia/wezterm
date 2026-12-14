@@ -9,7 +9,7 @@ on:
       - main
     paths:
       - "docs/**"
-      - "ci/build-docs.sh"
+      - "ci/make-docs.sh"
       - "ci/generate-docs.py"
       - "ci/subst-release-info.py"
       - ".github/workflows/verify-pages.yml"
@@ -38,5 +38,5 @@ jobs:
       - name: Build
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./ci/build-docs.sh
+        run: ./ci/make-docs.sh build
 
